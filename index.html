@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grounds Club Menu</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)),
+    url("images/background.jpg");
+
+  background-size: 300px;
+  background-repeat: repeat;
+  color: white;
+}
+
+h1 {
+  text-align: center;
+  padding: 20px;
+}
+
+.section-title {
+  margin: 20px;
+  font-size: 22px;
+  color: #00d4ff;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 20px 40px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(30,30,30,0.75);
+  padding: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.price {
+  color: #00d4ff;
+  font-size: 14px;
+}
+
+/* POPUP */
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 85%;
+  max-width: 320px;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)),
+    url("images/background.jpg");
+
+  background-size: 300px;
+  background-repeat: repeat;
+
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+
+  display: none;
+  z-index: 1000;
+}
+
+.popup h2 {
+  text-align: center;
+}
+
+.popup-desc {
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.8;
+  margin-top: -5px;
+}
+
+.option-group {
+  margin-top: 10px;
+}
+
+.option-title {
+  color: #00d4ff;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.option {
+  border: 1px solid #333;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.close {
+  margin-top: 15px;
+  text-align: center;
+  color: red;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>☕ Grounds Club Menu</h1>
+
+<div class="section-title">Coffee Selection</div>
+<div class="menu">
+
+<div class="card" onclick="coffee('Espresso')">
+<img src="images/singleespresso.jpg">
+<div>Intelligentsia Espresso<br><span class="price">$4</span></div>
+</div>
+
+<div class="card" onclick="coffee('Double Espresso')">
+<img src="images/doubleespresso.jpg">
+<div>Intelligentsia Double Espresso<br><span class="price">$6</span></div>
+</div>
+
+<div class="card" onclick="coffee('Americano')">
+<img src="images/americano.jpg">
+<div>Intelligentsia Americano<br><span class="price">$5</span></div>
+</div>
+
+<div class="card" onclick="coffee('Cappuccino')">
+<img src="images/cappuccino.jpg">
+<div>Intelligentsia Cappuccino<br><span class="price">$5</span></div>
+</div>
+
+<div class="card" onclick="coffee('Latte')">
+<img src="images/latte.jpg">
+<div>Intelligentsia Latte<br><span class="price">$5</span></div>
+</div>
+
+<div class="card" onclick="coffee('Flat White')">
+<img src="images/flatwhite.jpg">
+<div>Intelligentsia Flat White<br><span class="price">$5</span></div>
+</div>
+
+<div class="card" onclick="coffee('Cortado')">
+<img src="images/cortado.jpg">
+<div>Intelligentsia Cortado<br><span class="price">$5</span></div>
+</div>
+
+<div class="card" onclick="coffee('Macchiato')">
+<img src="images/machiato.jpg">
+<div>Intelligentsia Macchiato<br><span class="price">$5</span></div>
+</div>
+
+<div class="card" onclick="coffee('Mocha')">
+<img src="images/mocha.jpg">
+<div>Intelligentsia Mocha<br><span class="price">$6</span></div>
+</div>
+
+</div>
+
+<div class="section-title">Iced Coffee Selection</div>
+<div class="menu">
+
+<div class="card" onclick="coffee('Iced Americano')">
+<img src="images/iceamericano.jpg">
+<div>Intelligentsia Iced Americano<br><span class="price">$5</span></div>
+</div>
+
+<div class="card" onclick="coffee('Iced Latte')">
+<img src="images/icelatte.jpg">
+<div>Intelligentsia Iced Latte<br><span class="price">$6</span></div>
+</div>
+
+<div class="card" onclick="coffee('Iced Flat White')">
+<img src="images/iceflatwhite.jpg">
+<div>Intelligentsia Iced Flat White<br><span class="price">$6</span></div>
+</div>
+
+<div class="card" onclick="coffee('Iced Mocha')">
+<img src="images/icemocha.jpg">
+<div>Intelligentsia Iced Mocha<br><span class="price">$6</span></div>
+</div>
+
+<div class="card" onclick="coffee('Angeleno')">
+<img src="images/angeleno.jpg">
+<div>Intelligentsia Angeleno<br><span class="price">$6</span></div>
+</div>
+
+</div>
+
+<div class="section-title">Tea Selection</div>
+<div class="menu">
+
+<div class="card" onclick="tea('Hibiscus Rose')">
+<img src="images/shevahibiscusrose.jpg">
+<div>Jojo Hibiscus Rose<br><span class="price">$6</span></div>
+</div>
+
+<div class="card" onclick="tea('Jasmine Cloud')">
+<img src="images/jasminecloud.jpg">
+<div>Jojo Jasmine Cloud<br><span class="price">$6</span></div>
+</div>
+
+<div class="card" onclick="tea('Meng Ding Mao Feng')">
+<img src="images/mengdinggreen.jpg">
+<div>Jojo Meng Ding Mao Feng<br><span class="price">$6</span></div>
+</div>
+
+<div class="card" onclick="tea('Kasturi Black Tea')">
+<img src="images/kasturiblack.jpg">
+<div>Jojo Kasturi Black Tea<br><span class="price">$6</span></div>
+</div>
+
+<div class="card" onclick="tea('Peppermint')">
+<img src="images/peppermint.jpg">
+<div>Jojo Peppermint<br><span class="price">$6</span></div>
+</div>
+
+<div class="card" onclick="tea('Morning After Tea')">
+<img src="images/morningaftertea.jpg">
+<div>Jojo Morning After Tea<br><span class="price">$6</span></div>
+</div>
+
+<div class="card" onclick="tea('Masala Chai')">
+<img src="images/masalachai.jpg">
+<div>Jojo Masala Chai<br><span class="price">$6</span></div>
+</div>
+
+<div class="card" onclick="tea('Everspring Oolong')">
+<img src="images/everspringoolong.jpg">
+<div>Jojo Everspring Oolong<br><span class="price">$6</span></div>
+</div>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<h2 id="popup-title"></h2>
+<p id="popup-desc" class="popup-desc"></p>
+<div id="popup-options"></div>
+<div class="close" onclick="closePopup()">Close</div>
+</div>
+
+<script>
+const descriptions = {
+  "Espresso": "Rich and bold single shot.",
+  "Double Espresso": "Double shot, strong and intense.",
+  "Americano": "Espresso with hot water, smooth and light.",
+  "Cappuccino": "Espresso with steamed milk and thick foam.",
+  "Latte": "Espresso with lots of milk, creamy and mild.",
+  "Flat White": "Double espresso with smooth microfoam.",
+  "Cortado": "Equal parts espresso and warm milk.",
+  "Macchiato": "Espresso with a touch of milk foam.",
+  "Mocha": "Espresso with chocolate and steamed milk.",
+  "Iced Americano": "Espresso with cold water over ice.",
+  "Iced Latte": "Espresso with cold milk over ice.",
+  "Iced Flat White": "Double espresso with cold milk, smooth.",
+  "Iced Mocha": "Espresso with chocolate and milk over ice.",
+  "Angeleno": "Shaken espresso with vanilla, milk, and ice."
+};
+
+function coffee(name) {
+  document.getElementById("popup").style.display = "block";
+  document.getElementById("popup-title").innerText = name;
+  document.getElementById("popup-desc").innerText = descriptions[name] || "";
+
+  document.getElementById("popup-options").innerHTML = `
+    <div class="option-group">
+      <div class="option-title">Milk</div>
+      <div class="options">
+        <div class="option">Almond</div>
+        <div class="option">Oat</div>
+        <div class="option">Soy</div>
+        <div class="option">Skim</div>
+        <div class="option">Whole</div>
+        <div class="option">Half & Half</div>
+        <div class="option">Heavy Cream</div>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <div class="option-title">Sweetener</div>
+      <div class="options">
+        <div class="option">Vanilla</div>
+        <div class="option">Caramel</div>
+        <div class="option">Hazelnut</div>
+        <div class="option">Almond</div>
+        <div class="option">Agave</div>
+        <div class="option">Sugar Free Vanilla</div>
+        <div class="option">Sugar Free Caramel</div>
+        <div class="option">Sugar Free Hazelnut</div>
+        <div class="option">Honey</div>
+      </div>
+    </div>
+  `;
+}
+
+function tea(name) {
+  document.getElementById("popup").style.display = "block";
+  document.getElementById("popup-title").innerText = name;
+  document.getElementById("popup-desc").innerText = "";
+
+  document.getElementById("popup-options").innerHTML = `
+    <div class="option-group">
+      <div class="option-title">Temperature</div>
+      <div class="options">
+        <div class="option">Hot</div>
+        <div class="option">Iced</div>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <div class="option-title">Sweetener</div>
+      <div class="options">
+        <div class="option">Honey</div>
+        <div class="option">Vanilla</div>
+        <div class="option">Caramel</div>
+        <div class="option">Hazelnut</div>
+        <div class="option">Agave</div>
+        <div class="option">Almond</div>
+        <div class="option">Sugar Free Vanilla</div>
+        <div class="option">Sugar Free Hazelnut</div>
+        <div class="option">Sugar Free Caramel</div>
+      </div>
+    </div>
+  `;
+}
+
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>
